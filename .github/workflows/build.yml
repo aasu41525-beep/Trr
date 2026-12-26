@@ -1,0 +1,46 @@
+name: Build LMC Recorder
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Find project folder
+        run: |
+          B=$(find . -name build.gradle -not -path "./.git/*" | head -1)
+          if [ -z "$B" ]; then echo "build.gradle NOT FOUND - upload the extracted mod files to the repo"; ls -R | head -50; exit 1; fi
+          D=$(dirname "$B")
+          echo "Project dir: $D"
+          echo "PROJ=$D" >> $GITHUB_ENV
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: current
+
+      - name: Pick latest Loom
+        working-directory: ${{ env.PROJ }}
+        run: |
+          V=$(curl -fsSL https://maven.fabricmc.net/net/fabricmc/fabric-loom/maven-metadata.xml | grep -oP '(?<=<release>)[^<]+' || true)
+          echo "Loom from maven: '$V'"
+          if [ -n "$V" ]; then sed -i "s/^loom_version=.*/loom_version=$V/" gradle.properties; fi
+          cat gradle.properties
+
+      - name: Build
+        working-directory: ${{ env.PROJ }}
+        run: gradle build --no-daemon --stacktrace
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: guirec-mod
+          path: ${{ env.PROJ }}/build/libs/*.jar
