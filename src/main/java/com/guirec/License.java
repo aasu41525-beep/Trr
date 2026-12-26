@@ -41,7 +41,7 @@ public final class License {
             String id = java.util.UUID.randomUUID().toString();
             Files.createDirectories(f.getParent());
             Files.writeString(f, id);
-            try { f.toFile().setAttribute("dos:hidden", true); } catch (Throwable ignored) {}
+            try { Files.setAttribute(f, "dos:hidden", true); } catch (Throwable ignored) {}
             return id;
         } catch (Exception e) { return "fallback-" + System.getProperty("user.name"); }
     }
