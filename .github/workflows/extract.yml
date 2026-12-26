@@ -1,0 +1,44 @@
+name: Auto-extract uploaded zip
+
+on:
+  push:
+    paths:
+      - "**/*.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Zip dhoondo aur khol lo
+        run: |
+          set -e
+          zipfile=$(find . -maxdepth 2 -name "*.zip" | head -n1)
+          if [ -z "$zipfile" ]; then
+            echo "Koi zip nahi mila, kuch nahi karna."
+            exit 0
+          fi
+          echo "Mila: $zipfile"
+          rm -rf _extracted
+          unzip -o "$zipfile" -d _extracted
+          entries=$(ls -A _extracted)
+          count=$(echo "$entries" | wc -l)
+          if [ "$count" -eq 1 ] && [ -d "_extracted/$entries" ]; then
+            cp -rT "_extracted/$entries" .
+          else
+            cp -rT _extracted/. .
+          fi
+          rm -rf _extracted
+          rm -f "$zipfile"
+
+      - name: Extract hui files ko commit karo
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Auto-extract uploaded zip"
