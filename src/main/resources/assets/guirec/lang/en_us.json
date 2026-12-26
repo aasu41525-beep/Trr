@@ -1,0 +1,7 @@
+{
+  "key.guirec.menu": "Open LMC Recorder Menu",
+  "key.guirec.leave": "Leave Replay",
+  "modmenu.nameTranslation.guirec": "LMC Recorder",
+  "modmenu.summaryTranslation.guirec": "Record your game as tiny replay files, then watch, edit and export them as MP4 video.",
+  "modmenu.descriptionTranslation.guirec": "LMC Recorder records everything the game does into small .guirec replay files: every packet the server sends, your camera every frame, all your keys, mouse and touch input, and every sound. No video is captured while you play, so there is no lag.\n\nWatch a replay from the main menu (Watch out button), cut and split it in the built-in editor, and export it to an MP4 video: pick the quality (720p to 4K), any FPS from 1 to 120, the render distance, and even switch fps-boost mods off for a clean picture. The video includes the sounds. ffmpeg is built in for Android / PojavLauncher.\n\nSmooth replay camera at any fps, far-chunk recording (Sent / Loaded sliders), and mobs that stay visible at long distance."
+}

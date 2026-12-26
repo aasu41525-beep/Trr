@@ -1,0 +1,3 @@
+These 13 fonts were added by you for personal use. Their licences (1001fonts FFP, "demo / personal use only" ...) do NOT allow giving them away:
+do not upload a jar that contains this assets/guirec/font folder (Modrinth, Discord, ...). Delete the folder before you publish the mod:
+the clip editor then simply falls back to the normal Minecraft font.

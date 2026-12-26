@@ -1,0 +1,42 @@
+{
+  "required": true,
+  "package": "com.guirec.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "GameRendererMixin",
+    "PacketDecoderMixin",
+    "MouseHandlerMixin",
+    "TitleScreenMixin",
+    "ConnectionSendMixin",
+    "ChatScreenMixin",
+    "ScreenCursorMixin",
+    "CreativeScreenMixin",
+    "GameModeMixin",
+    "KeyboardHandlerMixin",
+    "SoundManagerMixin",
+    "ClientLevelMixin",
+    "MinecraftMixin",
+    "GuiOverlayMixin",
+    "FarChunksMixin",
+    "OptionsMixin",
+    "DeltaTrackerMixin",
+    "UtilTimeMixin",
+    "IrisTimeMixin",
+    "AbstractClientPlayerMixin",
+    "PauseScreenMixin",
+    "ReplayClickMixin",
+    "IntegratedServerMixin",
+    "ChunkMapMixin",
+    "ChunkRateMixin",
+    "ConnectGuardMixin",
+    "TransferGuardMixin",
+    "WorldOpenGuardMixin",
+    "SelectWorldRecMixin",
+    "JoinMultiplayerRecMixin",
+    "CreateWorldGuardMixin",
+    "CutQuietMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
